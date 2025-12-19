@@ -1,0 +1,167 @@
+.sudoku-game {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.game-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+}
+
+.hint-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.2) 0%, rgba(255, 193, 7, 0.2) 100%);
+    border: 1px solid rgba(255, 152, 0, 0.4);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    color: #ffb74d;
+    font-size: 0.95rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.hint-icon {
+    font-size: 1.3rem;
+}
+
+.welcome-screen {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.welcome-content {
+    max-width: 500px;
+    text-align: center;
+}
+
+.welcome-content h2 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.welcome-content>p {
+    color: #8b9dc3;
+    font-size: 1.1rem;
+    margin-bottom: 32px;
+}
+
+.rules-section,
+.controls-section {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px 24px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.rules-section h3,
+.controls-section h3 {
+    font-size: 1rem;
+    color: #667eea;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.rules-section ul,
+.controls-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.rules-section li,
+.controls-section li {
+    padding: 8px 0;
+    color: #a8b4c4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rules-section li::before {
+    content: '✓';
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+kbd {
+    display: inline-block;
+    padding: 4px 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: #fff;
+    min-width: 28px;
+    text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 540px) {
+    .sudoku-game {
+        padding: 12px;
+    }
+
+    .game-content {
+        gap: 16px;
+    }
+
+    .hint-message {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+    }
+
+    .welcome-screen {
+        padding: 20px 10px;
+    }
+
+    .welcome-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .welcome-content>p {
+        font-size: 1rem;
+        margin-bottom: 24px;
+    }
+
+    .rules-section,
+    .controls-section {
+        padding: 16px;
+    }
+
+    .rules-section h3,
+    .controls-section h3 {
+        font-size: 0.9rem;
+    }
+
+    .rules-section li,
+    .controls-section li {
+        font-size: 0.9rem;
+        padding: 6px 0;
+    }
+}
