@@ -1,0 +1,178 @@
+.sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 8px;
+    border-radius: 16px;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    max-width: 500px;
+    aspect-ratio: 1;
+}
+
+.sudoku-grid.paused {
+    filter: blur(8px);
+}
+
+.pause-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    z-index: 10;
+}
+
+.pause-overlay span {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    letter-spacing: 8px;
+}
+
+.sudoku-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px;
+    border-radius: 8px;
+}
+
+.sudoku-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #2d2d44 0%, #1f1f35 100%);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    min-width: 40px;
+    min-height: 40px;
+}
+
+.sudoku-cell:hover {
+    background: linear-gradient(145deg, #3d3d55 0%, #2f2f45 100%);
+    transform: scale(1.02);
+}
+
+.sudoku-cell.selected {
+    background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+    box-shadow:
+        0 0 20px rgba(102, 126, 234, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.sudoku-cell.highlighted {
+    background: linear-gradient(145deg, #3a3a50 0%, #2a2a40 100%);
+}
+
+.sudoku-cell.conflict {
+    background: linear-gradient(145deg, #e74c3c 0%, #c0392b 100%);
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-3px);
+    }
+
+    75% {
+        transform: translateX(3px);
+    }
+}
+
+.sudoku-cell.original {
+    background: linear-gradient(145deg, #3a4a5e 0%, #2a3a4e 100%);
+}
+
+.sudoku-cell.original .cell-value {
+    color: #a8b4c4;
+    font-weight: 700;
+}
+
+.cell-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sudoku-cell.selected .cell-value {
+    color: #fff;
+}
+
+.sudoku-cell.conflict .cell-value {
+    color: #fff;
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    width: 100%;
+    height: 100%;
+    padding: 2px;
+}
+
+.note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    color: transparent;
+    font-weight: 500;
+}
+
+.note.visible {
+    color: #8b9dc3;
+}
+
+/* Responsive adjustments */
+@media (max-width: 540px) {
+    .sudoku-grid {
+        max-width: 100%;
+        padding: 4px;
+        gap: 2px;
+    }
+
+    .sudoku-box {
+        gap: 1px;
+        padding: 1px;
+    }
+
+    .sudoku-cell {
+        min-width: 32px;
+        min-height: 32px;
+    }
+
+    .cell-value {
+        font-size: 1.2rem;
+    }
+
+    .note {
+        font-size: 0.5rem;
+    }
+
+    .pause-overlay span {
+        font-size: 1.5rem;
+        letter-spacing: 4px;
+    }
+}

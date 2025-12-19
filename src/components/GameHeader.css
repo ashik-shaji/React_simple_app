@@ -1,0 +1,271 @@
+.game-header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.9) 0%, rgba(22, 33, 62, 0.9) 100%);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.game-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+}
+
+.title-icon {
+    font-size: 2.5rem;
+    -webkit-text-fill-color: initial;
+}
+
+.game-stats {
+    display: flex;
+    gap: 24px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    min-width: 80px;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #8b9dc3;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.stat.difficulty .stat-value {
+    color: var(--difficulty-color);
+}
+
+.stat.timer .stat-value {
+    font-family: 'Courier New', monospace;
+    font-size: 1.3rem;
+}
+
+.header-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.difficulty-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.control-label {
+    font-size: 0.85rem;
+    color: #8b9dc3;
+    margin-right: 8px;
+}
+
+.diff-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #fff;
+}
+
+.diff-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.diff-btn.easy {
+    background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+}
+
+.diff-btn.medium {
+    background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+.diff-btn.hard {
+    background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+}
+
+.diff-btn.expert {
+    background: linear-gradient(135deg, #E91E63 0%, #C2185B 100%);
+}
+
+.game-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #a8b4c4;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.control-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.control-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.control-btn.paused {
+    background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+    color: #fff;
+    border-color: transparent;
+}
+
+.control-btn.solve {
+    background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+    color: #fff;
+    border-color: transparent;
+}
+
+.completion-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    border-radius: 12px;
+    animation: celebrate 0.5s ease-out;
+}
+
+@keyframes celebrate {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.completion-icon {
+    font-size: 2rem;
+}
+
+.completion-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .game-header {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .game-title {
+        font-size: 1.5rem;
+    }
+
+    .title-icon {
+        font-size: 2rem;
+    }
+
+    .game-stats {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .stat {
+        padding: 6px 12px;
+        min-width: 60px;
+    }
+
+    .stat-label {
+        font-size: 0.6rem;
+    }
+
+    .stat-value {
+        font-size: 1rem;
+    }
+
+    .difficulty-buttons {
+        justify-content: flex-start;
+    }
+
+    .diff-btn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+
+    .control-btn {
+        padding: 6px 10px;
+        font-size: 0.7rem;
+    }
+
+    .completion-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 12px 16px;
+    }
+
+    .completion-icon {
+        font-size: 1.5rem;
+    }
+
+    .completion-text {
+        font-size: 0.9rem;
+    }
+}

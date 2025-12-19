@@ -1,0 +1,161 @@
+.number-pad {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.numbers-row {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 8px;
+}
+
+.number-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 8px;
+    background: linear-gradient(145deg, #2d2d44 0%, #1f1f35 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    min-height: 60px;
+}
+
+.number-button:hover:not(:disabled) {
+    background: linear-gradient(145deg, #3d3d55 0%, #2f2f45 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.number-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.number-button.selected {
+    background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+}
+
+.number-button.complete {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.number-button .number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.number-button .count {
+    font-size: 0.7rem;
+    color: #8b9dc3;
+    margin-top: 2px;
+}
+
+.number-button.complete .count {
+    color: #4CAF50;
+}
+
+.actions-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.action-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px 12px;
+    background: linear-gradient(145deg, #2d2d44 0%, #1f1f35 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #8b9dc3;
+}
+
+.action-button:hover {
+    background: linear-gradient(145deg, #3d3d55 0%, #2f2f45 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    color: #fff;
+}
+
+.action-button:active {
+    transform: translateY(0);
+}
+
+.action-button.active {
+    background: linear-gradient(145deg, #4CAF50 0%, #388E3C 100%);
+    color: #fff;
+}
+
+.action-button.hint {
+    background: linear-gradient(145deg, #ff9800 0%, #f57c00 100%);
+    color: #fff;
+}
+
+.action-button.hint:hover {
+    background: linear-gradient(145deg, #ffb74d 0%, #ff9800 100%);
+}
+
+.action-button svg {
+    width: 24px;
+    height: 24px;
+}
+
+.action-button span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 540px) {
+    .numbers-row {
+        gap: 4px;
+    }
+
+    .number-button {
+        padding: 8px 4px;
+        min-height: 50px;
+        border-radius: 8px;
+    }
+
+    .number-button .number {
+        font-size: 1.2rem;
+    }
+
+    .number-button .count {
+        font-size: 0.6rem;
+    }
+
+    .actions-row {
+        gap: 8px;
+    }
+
+    .action-button {
+        padding: 12px 8px;
+        border-radius: 8px;
+    }
+
+    .action-button svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .action-button span {
+        font-size: 0.65rem;
+    }
+}
